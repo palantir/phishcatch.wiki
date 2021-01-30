@@ -6,7 +6,7 @@ All references in this wiki will use the Chrome Web Store extension ID `jgegnlkc
 ## Force-installing the extension
 Setting a force-install policy causes the extension to be installed silently, without user interaction, and prevents users from uninstalling or turning off the extension. This is the preferred installation option as it ensures the most coverage.
 
-If the extension is installed from the Chrome Web Store, only the extension ID is required. If installing from a source other than the Chrome Web Store (i.e. you are packing and hosting the extension on your own internal network), the ID of the packed extension will need to be followed by a semicolon (;) and the URL of the Update Manifest XML. For details on self-hosting extensions, see the [Chrome extension developer resources](https://developer.chrome.com/extensions/hosting).
+When installing from the Chrome Web Store, only the extension ID is required.
 
 Note that force-installing an extension will disable Chrome's Developer Tools for this extension by default, in order to prevent users from altering the extension source code. This behavior can be modified with the DeveloperToolsDisabled policy.
 
