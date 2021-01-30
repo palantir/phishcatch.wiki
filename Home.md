@@ -34,7 +34,7 @@ The extension uses [Chrome management schema](https://developer.chrome.com/apps/
 - **psk**: The preshared key configured on the PhishCatch server.
 
 **Optional configurations:**
-- **username_selectors**: Allows enterprises to define selectors used to detect username fields on domains listed in `enterprise_domains`. This is currently required for enterprises not using Azure AD.
+- **username_selectors**: Allows enterprises to define selectors used to detect username fields on domains listed in `enterprise_domains`. This is currently highly recommended for enterprises not using Azure AD.
 - **data_expiry**: The number of days that hashed passwords and usernames are cached locally. The default setting is `90`.
 - **display_reuse_alerts**: Display pop-up alerts on the endpoint when reuse is detected. The default setting is `true`.
 - **enable_debug_gui**: Allow debug GUI access. The debug GUI shows the current config, currently cached data (usernames, password hashes, etc.), and allows for manual config override. The default setting is `true`.
