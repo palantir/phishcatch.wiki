@@ -8,8 +8,8 @@ The extension monitors browser activity for when a user enters their password. T
   - When text is entered into a password field, the extension hashes the field and compares it to the cached hashes. If there is a match, an alert is triggered.
   - The entire password field is hashed with each keystroke, so that external passwords that contain the enterprise passwords will be detected, even if they are not fully identical.
     - For example, say the cached enterprise password is `Password1` and an external password is `Password123`. An alert will be not be triggered for entering `Pa`, `Pass`, or `Password`, but will be triggered as soon as `Password1` is entered.
-  - When text is entered into a username field, the extension hashes the field and compares it to the cached hashes. If there is a match, an alert is triggered. This detects and prevents users from accidentally entering their password into username fields, which are generally not hashed or otherwise protected in event logs, making them a password leak that is nearly guaranteed to be in plaintext.
-- **When alerts are triggered**, metadata about the reuse event is sent to the PhishCatch server as configured in by the `phishcatch_server` value.
+  - When text is entered into a detected username field, the extension will save the username and attempt to associate it with a password hash. The extension also hashes the username and compares it to the cached hashes. This detects and prevents users from accidentally entering their password into username fields, which are generally not hashed or otherwise protected in event logs, making them a password leak that is nearly guaranteed to be in plaintext. The `username_regexes` config option can be used as an additional guard against passwords sneaking in.
+- **When alerts are triggered**, metadata about the reuse event is sent to the PhishCatch server as configured in by the `phishcatch_server` value. If `phishcatch_server` is not configured, the extension will not initiate any network connections.
   - Only metadata about the reuse event (username, external domain, referrer, timestamp, etc.) is sent to the server for logging and alerting. Hashes are **only** stored locally and are **never** sent to the PhishCatch server or any other external location.
   - If the PhishCatch server cannot be reached, the extension will cache the alert and attempt to retransmit them periodically. This is useful if the PhishCatch server can only be reached while on a corporate VPN, or if the route is temporarily down. 
 
@@ -35,6 +35,7 @@ The extension uses [Chrome management schema](https://developer.chrome.com/apps/
 - **pbkdf2_iterations**: The number of PBKDF2 iterations used when hashing passwords. The more iterations used, the more difficult the hash will be to reverse, but will also require additional processing resources on the endpoint. The default setting is `100000`.
 - **repo_link**: Enables a "Source Code" button in the PhishCatch GUI that links to an arbitrary URL. If not present, no button will be displayed.
 - **url_sanitization_level**: Determines the verbosity of the URLs sent in reuse alert webhooks. See [[url_sanitization_level configuration details|Configuring-the-extension#url_sanitization_level]] for options. The default setting is `host`.
+- **username_regexes**: Define regexes that usernames must match in order to be stored.
 
 Detailed examples for all configurations are found at [[Configuring the extension|Configuring-the-extension]]
 
