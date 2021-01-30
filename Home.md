@@ -13,6 +13,14 @@ The extension monitors browser activity for when a user enters their password. T
   - Only metadata about the reuse event (username, external domain, referrer, timestamp, etc.) is sent to the server for logging and alerting. Hashes are **only** stored locally and are **never** sent to the PhishCatch server or any other external location.
   - If the PhishCatch server cannot be reached, the extension will cache the alert and attempt to retransmit them periodically. This is useful if the PhishCatch server can only be reached while on a corporate VPN, or if the route is temporarily down. 
 
+
+**Fuzzy dom hashing**
+- When users visit a domain listed in `enterprise_domains`, the extension will save a fuzzy hash of the html on the page.
+- When users visit domains not listed in `enterprise_domains`, the extension will hash the dom and check it against saved fuzzy hashes.
+- If the hashes match, the extension will fire an alert.
+- This is meant to address proxy-based phishing tools such as [evilnginx](https://github.com/kgretzky/evilginx2).
+
+
 Misconfiguration can lead to false positives and false negatives. It is recommended that the complete detection and alerting pipeline be tested before full deployment. Please read all of the instructions including blind spots and references before implementing.
 
 # Configuration overview
@@ -26,7 +34,8 @@ The extension uses [Chrome management schema](https://developer.chrome.com/apps/
 - **psk**: The preshared key configured on the PhishCatch server.
 
 **Optional configurations:**
-- **data_expiry**: The number of days that hashed passwords are cached locally. The default setting is `90`.
+- **username_selectors**: Allows enterprises to define selectors used to detect username fields on domains listed in `enterprise_domains`. This is currently required for enterprises not using Azure AD.
+- **data_expiry**: The number of days that hashed passwords and usernames are cached locally. The default setting is `90`.
 - **display_reuse_alerts**: Display pop-up alerts on the endpoint when reuse is detected. The default setting is `true`.
 - **enable_debug_gui**: Allow debug GUI access. The debug GUI shows the current config, currently cached data (usernames, password hashes, etc.), and allows for manual config override. The default setting is `true`.
 - **enable_manual_password_entry**: Allows the user to manually populate password hashes in the PhishCatch GUI, in addition to capturing them from enterprise domains. The default setting is `false`.
