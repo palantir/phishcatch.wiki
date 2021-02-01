@@ -5,15 +5,17 @@ PhishCatch is a Chrome extension and Dockerized back-end infrastructure that can
 The extension monitors browser activity for when a user enters their password. The behavior of the extension depends on the domain where the password is entered:
 
 ### If the site is listed in `enterprise_domains`
-The extension captures the password entry for a successful auth, hashes it, and stores the hash locally. It also saves a fuzzy dom hash - that is, a representative hash of the page's HTML that can be used to compare similarities to HTML on other sites.
+When an authentication is successful, the extension captures the password entry, hashes it, and stores the hash locally. It also saves the entered username associated with that domain, as well as a fuzzy dom hash - that is, a representative hash of the page's HTML that can be used to compare similarities to HTML on other sites.
+
+For a visual reference, a green checkmark is shown on the PhishCatch extension icon when on an enterprise domain.
 
 ### If the site is not listed in `enterprise_domains`
 The extension performs a few contextual actions:
-- Before any actions are taken, the extension will hash the dom and check it against saved fuzzy dom hashes. If the hashes match, the extension will trigger a warning alert that this site may be malicious, in order to prevent a password leak before it occurs.
+- Shortly after the page is loaded, the extension will hash the dom and check it against saved fuzzy dom hashes. If the hashes match, the extension will trigger a warning alert that this site may be malicious, in order to prevent a password leak before it occurs.
 - When text is entered into a password field, the extension hashes the field and compares it to the cached hashes. If there is a match, an alert is triggered.
 - The entire password field is hashed with each keystroke, so that external passwords that contain the enterprise passwords will be detected, even if they are not fully identical.
   - For example, say the cached enterprise password is `Password1` and an external password is `Password123`. An alert will be not be triggered for entering `Pa`, `Pass`, or `Password`, but will be triggered as soon as `Password1` is entered.
-- When text is entered into a detected username field, the extension will save the username and attempt to associate it with a password hash. The extension also hashes the username and compares it to the cached hashes. This detects and prevents users from accidentally entering their password into username fields, which are generally not hashed or otherwise protected in event logs, making them a password leak that is nearly guaranteed to be in plaintext. The `username_regexes` config option can be used as an additional guard against passwords sneaking in.
+- The extension also hashes the username and compares it to the cached hashes. This detects and prevents users from accidentally entering their password into username fields, which are generally not hashed or otherwise protected in event logs, making them a password leak that is nearly guaranteed to be in plaintext. The `username_regexes` config option can be used as an additional guard against passwords sneaking in.
 
 ### When alerts are triggered
 Metadata about the reuse event is sent to the PhishCatch server as configured in by the `phishcatch_server` value. If `phishcatch_server` is not configured, the extension will not initiate any network connections.
