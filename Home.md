@@ -44,8 +44,8 @@ The extension uses [Chrome management schema](https://developer.chrome.com/apps/
 - **pbkdf2_iterations**: The number of PBKDF2 iterations used when hashing passwords. The more iterations used, the more difficult the hash will be to reverse, but will also require additional processing resources on the endpoint. The default setting is `100000`.
 - **repo_link**: Enables a "Source Code" button in the PhishCatch GUI that links to an arbitrary URL. If not present, no button will be displayed.
 - **url_sanitization_level**: Determines the verbosity of the URLs sent in reuse alert webhooks. See [[url_sanitization_level configuration details|Configuring-the-extension#url_sanitization_level]] for options. The default setting is `host`.
-- **username_selectors**: Allows enterprises to define selectors used to detect username fields on domains listed in `enterprise_domains`. This is currently highly recommended for enterprises not using Azure AD.
 - **username_regexes**: Define regexes that usernames must match in order to be stored.
+- **username_selectors**: Allows enterprises to define selectors used to detect username fields on domains listed in `enterprise_domains`. This is currently highly recommended for enterprises not using Azure AD.
 
 Detailed examples for all configurations are found at [[Configuring the extension|Configuring-the-extension]]
 
