@@ -7,7 +7,7 @@ PhishCatch is a privacy-respecting web browser extension and dockerized back-end
 * Empower security teams to quickly detect and respond to these attacks. 
 
 PhishCatch has the following native functionality: 
-* Support for Google Chrome and Mozilla Firefox. (Edge support coming soon)
+* Support for Google Chrome. (Edge and Firefox support is planned)
 * Support for centralized management via Microsoft Group Policy (GPO) for Windows clients. 
 * Support for centralized management via Jamf Pro for MacOS clients.
 
