@@ -14,3 +14,6 @@ PhishCatch uses Chrome storage to save your password to disk. This storage is no
 PhishCatch will not enable anyone, whether internal or external to your organization, additional ability to read your passwords. As mentioned above, enterprise passwords will only be stored in a highly protected one-way hash form and will not be accessible in plaintext to anyone at any time. Personal passwords are hashed on the fly and are only briefly stored in memory (not cached or otherwise written to disk).
 
 That being said, it's important to understand that the best way to keep your personal information completely private is to use company hardware exclusively for work purposes.
+
+## Does this give Palantir the ability to see my passwords or access my accounts?
+No.
