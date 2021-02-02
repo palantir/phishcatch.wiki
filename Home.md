@@ -1,21 +1,52 @@
 # What is PhishCatch?
 
-PhishCatch is a Chrome extension and Dockerized back-end infrastructure that can both help detect when users enter their enterprise password on external websites, as well as prevent password leaks on impersonated auth pages. Once the extension is installed in a browser, it obeys deployed enterprise management configurations to determine its behavior.
+PhishCatch is a privacy-respecting web browser extension and dockerized back-end infrastructure that can help prevent account takeover (ATO) of enterprise identities. PhishCatch monitors browser activity to: 
+* Detect when users enter their enterprise password(s) on external websites. 
+* Prevent password leaks on impersonated authentication pages. 
+* Allow users to reported visited pages as suspicious.
+* Empower security teams to quickly detect and respond to these attacks. 
 
-The extension monitors browser activity for when a user enters their password. The behavior of the extension depends on the domain where the password is entered:
+PhishCatch has the following native functionality: 
+* Support for Google Chrome and Mozilla Firefox. (Edge support coming soon)
+* Support for centralized management via Microsoft Group Policy (GPO) for Windows clients. 
+* Support for centralized management via Jamf Pro for MacOS clients.
+
+## High-Level Functionality 
+
+PhishCatch is installed as an extension in your browser. You may choose to install it from the respective Browser Store, or compile and redistribute it yourself. 
+
+Once installed, PhishCatch must be configured as minimial out-of-the-box functionality exists. You may choose to manage PhishCatch locally via a debug graphical interface, but we highly recommend using either GPO or JAMF to manage your clients in a centralized manner. 
+
+PhishCatch is designed to communicate with a listening post (LP) server broadly accessible on the Internet. This server will be used to receive PhishCatch detections and other notifications for forwarding to your security information and event management (SIEM) or other system. We've included a functional LP server for rapid deployment. 
+
+_Note: PhishCatch can be deployed in standalone mode with no external connectivity. Please see the configuration settings for additional information._
+
+PhishCatch configuration starts with specifying `enterprise_domains`, which are a list of domains that you implicitly trust for receiving credentials. Any domains not on the `enterprise_domains` list are presumed to be unauthorized and will generate password re-use and other detection events. 
+
+Here's how this functions in practice: 
 
 ### If the site is listed in `enterprise_domains`
-When an authentication is successful, the extension captures the password entry, hashes it, and stores the hash locally. It also saves the entered username associated with that domain, as well as a fuzzy dom hash - that is, a representative hash of the page's HTML that can be used to compare similarities to HTML on other sites.
 
-For a visual reference, a green checkmark is shown on the PhishCatch extension icon when on an enterprise domain.
+PhishCatch is designed to capture credentials used on sites on the `enterprise_domains` list. These credentials are stored locally and are never transmitted off the device. 
+
+Here's how this works: 
+
+* When credentials are entered on a site on the `enterprise_domains` list, PhishCatch captures the password entry, hashes it, and stores the hash locally with a per-secret salt. PhishCatch also saves the entered username associated with that domain.
+* PhishCatch additionally stores a fuzzy DOM hash of the site visited. This is a representative hash of the page's HTML code which can be used to compare similarities to HTML on other sites. This will be used in cloned site and other visual similarity detections.
+* As an additional security measure, PhishCatch displays a green checkmark on the extension icon when visiting an enterprise domain. This provides a quick a visual reference for users to consider before entering credentials. 
 
 ### If the site is not listed in `enterprise_domains`
-The extension performs a few contextual actions:
-- Shortly after the page is loaded, the extension will hash the dom and check it against saved fuzzy dom hashes. If the hashes match, the extension will trigger a warning alert that this site may be malicious, in order to prevent a password leak before it occurs.
-- When text is entered into a password field, the extension hashes the field and compares it to the cached hashes. If there is a match, an alert is triggered.
-- The entire password field is hashed with each keystroke, so that external passwords that contain the enterprise passwords will be detected, even if they are not fully identical.
-  - For example, say the cached enterprise password is `Password1` and an external password is `Password123`. An alert will be not be triggered for entering `Pa`, `Pass`, or `Password`, but will be triggered as soon as `Password1` is entered.
-- The extension also hashes the username and compares it to the cached hashes. This detects and prevents users from accidentally entering their password into username fields, which are generally not hashed or otherwise protected in event logs, making them a password leak that is nearly guaranteed to be in plaintext. The `username_regexes` config option can be used as an additional guard against passwords sneaking in.
+
+PhishCatch will compare saved credentials captured from the `enterprise_domains` list against credentials submitted to any other domain. 
+
+Here's how this works: 
+
+* Shortly after the page is loaded, the extension will hash the website DOM and check it against saved fuzzy DOM hashes. If the hashes match, the extension will trigger a warning alert that this site may be malicious. This is designed to help prevent a password leak before it occurs.
+* When text is entered into a password field, the extension hashes the field and compares it to the cached hashes. If there is a match, an alert is triggered.
+* The entire password field is hashed with each keystroke, so that external passwords that contain the enterprise passwords will be detected, even if they are not fully identical.
+  * For example, say the cached enterprise password is `Password1` and an external password is `Password123`. An alert will be not be triggered for entering `Pa`, `Pass`, or `Password`, but will be triggered as soon as `Password1` is entered.
+* The extension also hashes the username and compares it to the cached hashes. This detects and prevents users from accidentally entering their password into username fields. As username fields are generally not hashed or otherwise protected in event logs, this helps prevent further plaintext leakage of credentials. 
+  * The `username_regexes` config option can be used as an additional guard against passwords sneaking in.
 
 ### When alerts are triggered
 Metadata about the reuse event is sent to the PhishCatch server as configured in by the `phishcatch_server` value. If `phishcatch_server` is not configured, the extension will not initiate any network connections.
