@@ -15,8 +15,6 @@ PhishCatch has the following native functionality:
 
 PhishCatch is installed as an extension in your browser. You may choose to install it from the respective Browser Store, or compile and redistribute it yourself. 
 
-Once installed, PhishCatch must be configured as minimal out-of-the-box functionality exists. You may choose to manage PhishCatch locally via a debug graphical interface, but we highly recommend using either GPO or Jamf to manage your clients in a centralized manner. 
-
 PhishCatch is designed to communicate with a listening post (LP) server broadly accessible on the Internet. This server will be used to receive PhishCatch detections and other notifications for forwarding to your security information and event management (SIEM) or other system. We've included a functional LP server for rapid deployment. 
 
 _Note: PhishCatch can be deployed in standalone mode with no external connectivity. Please see the configuration settings for additional information._
@@ -56,14 +54,14 @@ Only metadata about the reuse event (username, external domain, referrer, timest
 If the PhishCatch server cannot be reached, the extension will cache the alert and attempt to retransmit them periodically. This is useful if the PhishCatch server can only be reached while on a corporate VPN, or if the route is temporarily down. 
 
 # Configuration overview
-The extension uses [Chrome management schema](https://developer.chrome.com/apps/manifest/storage) to obtain deployment configuration settings. These settings should be deploy using the appropriate enterprise management mechanism for the endpoint: Group Policy for domain-joined Windows systems, Jamf Pro configuration profile for managed macOS systems, or other configuration deployment system.
+The extension uses [Chrome management schema](https://developer.chrome.com/apps/manifest/storage) to obtain deployment configuration settings. These settings should be deployed using the appropriate enterprise management mechanism for the endpoint: Group Policy for domain-joined Windows systems, Jamf Pro configuration profile for managed macOS systems, or other configuration deployment system.
 
 **Mandatory configurations:**
 - **enterprise_domains**: The list of domains where entering a enterprise account password is expected and approved.
 
 **Configurations required for remote alerts:**
-- **phishcatch_server**: The URL of the PhishCatch server. If this is not supplied then the extension will only display local alerts.
-- **psk**: The preshared key configured on the PhishCatch server.
+- **phishcatch_server**: The URL of the PhishCatch server. If this is not supplied then the extension will only display local alerts. An example of this would be `https://phishcatch.example.com`. 
+- **psk**: The preshared key configured on the PhishCatch server. Pick something strong. An example of this would be `thisisalongpresharedkey`. 
 
 **Optional configurations:**
 - **data_expiry**: The number of days that hashed passwords and usernames are cached locally. The default setting is `90`.
