@@ -7,6 +7,7 @@
 - [[Configuring the extension]]
   - [[Deploying configuration settings via enterprise management|Configuring-the-extension#deploying-configuration-settings-via-enterprise-management]]
   - [[Mandatory configuration settings|Configuring-the-extension#mandatory-configuration-settings]]
+  - [[Configurations required for remote alerts|Configuring-the-extension#configurations-required-for-remote-alerts]]
   - [[Optional configuration settings|Configuring-the-extension#optional-configuration-settings]]
 - [[Installing and configuring the server]]
 - [[Rollout recommendations]]
