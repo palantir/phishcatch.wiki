@@ -8,7 +8,7 @@ PhishCatch saves a one-way hash of enterprise (not personal) password(s) to disk
 PhishCatch uses Chrome storage to save your password to disk. This storage is not accessible to websites or other extensions. The PhishCatch dev team does not believe that PhishCatch's code contains any browser-originated vulnerabilities (such as cross-site scripting) that would allow attackers access to stored hashes. Furthermore, were an attacker able to gain access to your computer's disk directly, we believe it would be technically infeasible to reverse the hashes.
 
 ## Has this been audited by a third party?
-[SpecterOps](https://specterops.io/) performed a code review of the PhishCatch source code in November 2020.
+[SpecterOps](https://specterops.io/) performed a code review of the PhishCatch source code in November 2020. We intend to perform periodic re-assessments and release unredacted security reports as long as we maintain this project.
 
 ## Does this let (my IT department | the PhishCatch dev team | Big Brother) see my personal passwords?
 PhishCatch will not enable anyone, whether internal or external to your organization, additional ability to read your passwords. As mentioned above, enterprise passwords will only be stored in a highly protected one-way hash form and will not be accessible in plaintext to anyone at any time. Personal passwords are hashed on the fly and are only briefly stored in memory (not cached or otherwise written to disk).
