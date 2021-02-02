@@ -1,13 +1,14 @@
 PhishCatch has the potential to be highly disruptive to the end user, while generating both false-positive and false-negative events for the team monitoring alerts.
 
-We recommend a staggered deployment strategy, carefully monitoring and updating the deployed configuration accordingly.
+We recommend a staggered deployment strategy, carefully monitoring, and updating the deployed configuration accordingly. This rollout guide will assume you're using our server, but feel free to exclude certain steps if you're not. 
 
 ### Infrastructure deployment
-* Create an incoming webhook for your alerts in the platform of your choice (Slack, Microsoft Teams, etc.)
-* [[Install and configure the server|Installing-and-configuring-the-server]] in a network-reachable location
-  * The PhishCatch extension can reach the server by either IP address or DNS hostname, but ensure these are static or the alert pipeline may break
-  * Generate a PRESHARED_KEY environment variable and note for extension deployment
-  * Set the webhook URL you created as the SLACK_WEBHOOK environmental variable
+* Spin up some infrastructure to run the docker image. This could be a dedicated host, a container orchestrator, or anything else. 
+* Create an incoming webhook for alerts in the chat platform of your choice (Slack, Microsoft Teams, etc.)
+* [[Install and configure the server|Installing-and-configuring-the-server]] in a network-reachable location.
+  * The PhishCatch extension can reach the server by either IP address or DNS hostname. Ensure whichever you use is static or the alert pipeline may silently break.
+  * Generate a PRESHARED_KEY environment variable. Save this and make a note for extension deployment.
+  * Set the webhook URL you created as the SLACK_WEBHOOK environmental variable. 
   * [Test the health of your server](https://github.com/palantir/phishcatch/blob/main/server/app/main.py#L52-L57) with `curl -X GET http://server-location-here:8000/status`
   * [Test your webhook](https://github.com/palantir/phishcatch/blob/main/server/app/main.py#L62-L67) with `curl -X POST http://server-location-here:8000/alert --data '{"allAssociatedUsernames":"bob","alertUrl":"https://www.grubhub.com","psk":"foobar","referrer":"https://www.google.com","alertType":"reuse","suspectedUsername":"testuser","suspectedHost":"testhost","alertTimestamp":1611703424585,"clientId":"foo"}'`
 * [[Install the extension|Installing-the-extension]] on a single endpoint
@@ -16,11 +17,11 @@ We recommend a staggered deployment strategy, carefully monitoring and updating 
   * "Authenticate" again to a non-enterprise domain with that same fake password to ensure the extension > server > webhook pipeline is functional.
 
 ### Initial configuration deployment
-* [[Build the initial config profile|Configuring-the-extension]] in Group Policy and/or Jamf profile
+* [[Build the initial config profile|Configuring-the-extension]] in Group Policy and/or Jamf profile.
   * Start with your primary IdP domain (Azure AD, ADFS, Google Auth, etc.) in `enterprise_domains`. You will likely identify more domains that will need to be added.
   * Set `display_reuse_alerts` to `false` until you are confident in your false-positive/false-negative alert rate, to minimize end user friction.
   * Set `phishcatch_server` and `psk`
-  * It is recommended to not ignore any domains initially, as these initial alerts can be a good resource for identifying platforms that use LDAP but are not fully SSO-enabled. This will raise the number of false-positives, however, so you may also wish to add wildcard entries for your corporate domains (e.g. `*.example.com`) to the `ignored_domains` config if useful in reducing noise.
+  * It is recommended to not ignore any domains initially, as these initial alerts can be a good resource for identifying platforms that use LDAP but are not fully SSO-enabled. This will raise the number of false-positives. If so wish, you may also add wildcard entries for your corporate domains (e.g. `*.example.com`) to the `ignored_domains` config to reduce noise.
 * Deploy this config profile to test users and endpoints who have installed the extension themselves.
 * Engage directly with users who trigger alerts to determine their expected workflows, and update `enterprise_domains` and `ignored_domains` as necessary.
 
