@@ -15,7 +15,7 @@ PhishCatch has the following native functionality:
 
 PhishCatch is installed as an extension in your browser. You may choose to install it from the respective Browser Store, or compile and redistribute it yourself. 
 
-Once installed, PhishCatch must be configured as minimial out-of-the-box functionality exists. You may choose to manage PhishCatch locally via a debug graphical interface, but we highly recommend using either GPO or JAMF to manage your clients in a centralized manner. 
+Once installed, PhishCatch must be configured as minimal out-of-the-box functionality exists. You may choose to manage PhishCatch locally via a debug graphical interface, but we highly recommend using either GPO or Jamf to manage your clients in a centralized manner. 
 
 PhishCatch is designed to communicate with a listening post (LP) server broadly accessible on the Internet. This server will be used to receive PhishCatch detections and other notifications for forwarding to your security information and event management (SIEM) or other system. We've included a functional LP server for rapid deployment. 
 
