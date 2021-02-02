@@ -9,5 +9,6 @@
   - [[Mandatory configuration settings|Configuring-the-extension#mandatory-configuration-settings]]
   - [[Optional configuration settings|Configuring-the-extension#optional-configuration-settings]]
 - [[Installing and configuring the server]]
+- [[Rollout recommendations]]
 - [[Known blind spots]]
 - [[Security FAQs]]
