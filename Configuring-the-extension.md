@@ -29,6 +29,8 @@ SOFTWARE\Policies\Google\Chrome\3rdparty\extensions\jgegnlkclgfifjphjmijnkmicfgc
 </dict>
 ```
 
+# Configurations required for remote alerts
+
 ## phishcatch_server
 
 The URL of the PhishCatch server. The extension will need to be able to reach this server in order to trigger webhooks.
