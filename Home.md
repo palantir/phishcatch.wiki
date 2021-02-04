@@ -3,7 +3,7 @@
 PhishCatch is a privacy-respecting web browser extension and dockerized back-end infrastructure that can help prevent account takeover (ATO) of enterprise identities. PhishCatch monitors browser activity to: 
 * Detect when users enter their enterprise password(s) on external websites. 
 * Prevent password leaks on impersonated authentication pages. 
-* Allow users to reported visited pages as suspicious.
+* Allow users to report visited pages as suspicious.
 * Empower security teams to quickly detect and respond to these attacks. 
 
 PhishCatch has the following native functionality: 
