@@ -73,12 +73,13 @@ If you would prefer to build your extension from source, you will need to fully 
 
 To generate a packed extension:
 1. Download the source code from this repo.
-2. In Chrome, open [chrome://extensions/](chrome://extensions/) and enable the "Developer mode" toggle in the top right.
-3. Click the "Pack extension" button and select the `extension` folder from your local copy of this repo as the "Extension root directory".
-4. Click "Pack extension". This will produce a .crx file (the extension itself) and a .pem private key file.
-5. The .crx file can be installed in Chrome locally, hosted on a network share, or whatever distribution method you will be using.
-6. The .pem file will need to be stored in a secure location, as it is necessary for maintaining a consistent extension ID if the .crx file needs to be updated.
-7. To update the .crx file, perform the same steps 1-3, but at step 4 include the .pem file created during the initial packing as the "Private key file (optional)". This will publish a new .crx with the same extension ID as before.
+2. Open the extension directory in your terminal and run `yarn install` and `yarn build`. Instructions for installing yarn can be found on [its website](https://yarnpkg.com/getting-started/install).
+3. In Chrome, open [chrome://extensions/](chrome://extensions/) and enable the "Developer mode" toggle in the top right.
+4. Click the "Pack extension" button and select the `dist` folder from your built copy of this repo as the "Extension root directory".
+5. Click "Pack extension". This will produce a .crx file (the extension itself) and a .pem private key file.
+6. The .crx file can be installed in Chrome locally, hosted on a network share, or whatever distribution method you will be using.
+7. The .pem file will need to be stored in a secure location, as it is necessary for maintaining a consistent extension ID if the .crx file needs to be updated.
+8. To update the .crx file, perform the same steps 1-3, but at step 4 include the .pem file created during the initial packing as the "Private key file (optional)". This will publish a new .crx with the same extension ID as before.
 
 ## Force-installing the extension when built from source
 As with installing from the Chrome Web Store, setting a force-install policy causes the extension to be installed silently, without user interaction, and prevents users from uninstalling or turning off the extension. This is the preferred installation option as it ensures the most coverage.
