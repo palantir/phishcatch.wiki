@@ -1,3 +1,6 @@
+# Configuring the extension locally
+Once installed in your browser, find the debug button at the top of the Phishcatch extension popup UI. Clicking this will take you to a screen that will allow you to make arbitrary local config changes.
+
 # Deploying configuration settings via enterprise management
 
 The PhishCatch extension is designed to be centrally managed using an enterprise management platform such as Windows Group Policy or Jamf Pro configuration profiles.
